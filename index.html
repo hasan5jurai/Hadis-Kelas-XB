@@ -1,0 +1,660 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الحديث للفصل الرابع ب | MAS Diniyah Limo Jurai</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body { 
+            font-family: 'Plus Jakarta Sans', sans-serif; 
+            background-color: #0f172a; 
+            color: #f8fafc; 
+        }
+        .font-arabic { 
+            font-family: 'Amiri', serif; 
+            line-height: 2;
+        }
+        .text-gold { color: #fbbf24; }
+        .bg-gold { background-color: #fbbf24; }
+        .border-gold { border-color: #fbbf24; }
+        .card-hover {
+            transition: all 0.3s ease;
+        }
+        .card-hover:hover { 
+            transform: translateY(-5px); 
+            box-shadow: 0 10px 25px -5px rgba(251, 191, 36, 0.2); 
+            border-color: #fbbf24;
+        }
+        .gradient-text {
+            background: linear-gradient(90deg, #fbbf24 0%, #f59e0b 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .hero-bg {
+            background: radial-gradient(circle at top right, rgba(251, 191, 36, 0.15), transparent 50%),
+                        radial-gradient(circle at bottom left, rgba(59, 130, 246, 0.1), transparent 50%);
+        }
+
+        /* ===== STYLING COVER BUKU ===== */
+        .book-cover-wrapper {
+            position: relative;
+            perspective: 1500px;
+        }
+        .book-cover {
+            position: relative;
+            width: 280px;
+            height: 380px;
+            margin: 0 auto;
+            transform-style: preserve-3d;
+            transform: rotateY(-20deg);
+            transition: transform 0.6s ease;
+            box-shadow: 
+                0 30px 60px -15px rgba(0, 0, 0, 0.5),
+                0 0 0 1px rgba(251, 191, 36, 0.2);
+            border-radius: 4px 12px 12px 4px;
+            overflow: hidden;
+        }
+        .book-cover:hover {
+            transform: rotateY(-5deg) translateY(-10px);
+        }
+        .book-cover img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+        .book-cover::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 15px;
+            height: 100%;
+            background: linear-gradient(to right, rgba(0,0,0,0.4), transparent);
+            z-index: 2;
+        }
+        .book-cover::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(115deg, 
+                rgba(255,255,255,0.15) 0%, 
+                rgba(255,255,255,0.05) 30%, 
+                transparent 60%);
+            z-index: 3;
+            pointer-events: none;
+        }
+        .book-cover-fallback {
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+            text-align: center;
+            border: 2px solid #fbbf24;
+        }
+        .book-cover-fallback .title-ar {
+            font-family: 'Amiri', serif;
+            color: #fbbf24;
+            font-size: 1.8rem;
+            line-height: 1.6;
+            margin-bottom: 1rem;
+        }
+        .book-cover-fallback .subtitle {
+            color: #94a3b8;
+            font-size: 0.85rem;
+            border-top: 1px solid #fbbf24;
+            border-bottom: 1px solid #fbbf24;
+            padding: 0.5rem 0;
+            margin-bottom: 1rem;
+        }
+        .book-cover-fallback .author {
+            color: #cbd5e1;
+            font-size: 0.8rem;
+        }
+
+        /* ===== STYLING FOTO PENULIS ===== */
+        .author-photo-wrapper {
+            position: relative;
+            width: 120px;
+            height: 120px;
+            margin: 0 auto 1.5rem;
+        }
+        .author-photo-wrapper::before {
+            content: '';
+            position: absolute;
+            inset: -4px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #fbbf24, #f59e0b, #fbbf24);
+            z-index: 0;
+            animation: rotate-border 4s linear infinite;
+        }
+        @keyframes rotate-border {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        .author-photo {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            overflow: hidden;
+            border: 3px solid #0f172a;
+            z-index: 1;
+            background: #1e293b;
+        }
+        .author-photo img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+        .author-photo-fallback {
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #0f172a;
+            font-size: 2.5rem;
+            font-weight: 700;
+        }
+
+        /* ===== LOGO SOSIAL MEDIA ===== */
+        .social-icon {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            transition: all 0.3s ease;
+            flex-shrink: 0;
+        }
+        .social-icon:hover {
+            transform: translateY(-3px) scale(1.05);
+        }
+        .social-icon svg {
+            width: 22px;
+            height: 22px;
+        }
+        .social-icon.instagram {
+            background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
+        }
+        .social-icon.whatsapp {
+            background-color: #25D366;
+        }
+        .social-icon.facebook {
+            background-color: #1877F2;
+        }
+        .social-icon.email {
+            background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 100%);
+        }
+        .social-icon:hover.instagram {
+            box-shadow: 0 8px 20px rgba(225, 48, 108, 0.4);
+        }
+        .social-icon:hover.whatsapp {
+            box-shadow: 0 8px 20px rgba(37, 211, 102, 0.4);
+        }
+        .social-icon:hover.facebook {
+            box-shadow: 0 8px 20px rgba(24, 119, 242, 0.4);
+        }
+        .social-icon:hover.email {
+            box-shadow: 0 8px 20px rgba(251, 191, 36, 0.4);
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <!-- Header / Navigation -->
+    <header class="border-b border-slate-800 bg-slate-900/80 backdrop-blur-md sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 py-4 flex justify-between items-center">
+            <div class="flex items-center space-x-3">
+                <div class="w-10 h-10 rounded-full bg-gold flex items-center justify-center text-slate-900 font-bold font-arabic text-xl">ح</div>
+                <span class="text-lg font-semibold text-gold font-arabic">الحديث للفصل الرابع ب</span>
+            </div>
+            <nav class="hidden md:flex space-x-6 text-sm text-slate-300">
+                <a href="#filosofi" class="hover:text-gold transition">Filosofi</a>
+                <a href="#penulis" class="hover:text-gold transition">Penulis</a>
+                <a href="#analisis" class="hover:text-gold transition">Analisis</a>
+                <a href="#daftar-bab" class="hover:text-gold transition">Daftar Bab</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero-bg py-20 px-4">
+        <div class="max-w-7xl mx-auto">
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <!-- Teks Hero -->
+                <div class="text-center md:text-left">
+                    <div class="inline-block px-4 py-1 rounded-full bg-slate-800 text-gold text-xs font-semibold tracking-wider uppercase mb-6">Edisi Mewah & Terstruktur</div>
+                    <h1 class="text-5xl md:text-6xl font-bold font-arabic text-gold mb-6 leading-tight">الحديث للفصل الرابع ب</h1>
+                    <p class="text-xl md:text-2xl text-slate-300 mb-4 font-arabic">"Membahas 14 Hadis tentang Al-Birr wash-Shilah di dalam Kitab Subulus Salam"</p>
+                    <p class="text-slate-400 mb-8 max-w-2xl">Panduan komprehensif memahami esensi bakti, silaturahmi, dan akhlak sosial berdasarkan hadis-hadis pilihan dari Kitabul Jami'.</p>
+                    
+                    <div class="flex flex-wrap justify-center md:justify-start gap-4 text-sm text-slate-400 mb-10">
+                        <span><strong class="text-slate-200">Penulis:</strong> In’amul Hasan, S.Ag., M.Si.</span>
+                        <span class="hidden md:inline">|</span>
+                        <span><strong class="text-slate-200">Sekolah:</strong> MAS Diniyah Limo Jurai</span>
+                    </div>
+
+                    <a href="#daftar-bab" class="inline-block bg-gold text-slate-900 font-bold px-8 py-3 rounded-full hover:bg-yellow-400 transition shadow-lg shadow-yellow-500/20">
+                        Jelajahi 16 Bab
+                    </a>
+                </div>
+
+                <!-- Cover Buku -->
+                <div class="book-cover-wrapper flex justify-center">
+                    <div class="book-cover">
+                        <img 
+                            src="cover-buku.png" 
+                            alt="Cover Buku الحديث للفصل الرابع ب" 
+                            onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+                        >
+                        <div class="book-cover-fallback" style="display:none;">
+                            <div class="title-ar">الحديث<br>للفصل الرابع ب</div>
+                            <div class="subtitle">كتاب الجامع<br>باب البر والصلة</div>
+                            <div class="author">In'amul Hasan, S.Ag., M.Si.</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Filosofi & Jabaran Isi Buku -->
+    <section id="filosofi" class="py-20 px-4 bg-slate-900/50">
+        <div class="max-w-6xl mx-auto grid md:grid-cols-2 gap-12 items-center">
+            <div>
+                <h2 class="text-3xl font-bold text-gold mb-6">Filosofi & Jabaran Isi Buku</h2>
+                <p class="text-slate-300 leading-relaxed mb-4">
+                    Buku <span class="text-gold font-semibold">"الحديث للفصل الرابع ب"</span> disusun sebagai panduan komprehensif bagi peserta didik tingkat MA (Madrasah Aliyah) untuk memahami esensi <em>Al-Birr wash-Shilah</em> (Bakti dan Silaturahmi) dalam Islam. Mengambil rujukan utama dari Kitab Bulughul Maram karya Imam Ibnu Hajar Al-'Asqalani, dengan syarah dari Kitab Subulus-Salam karya Imam As-Shan'ani, buku ini mengupas 14 hadis fundamental yang menjadi pondasi interaksi sosial dan keluarga seorang muslim.
+                </p>
+                <p class="text-slate-300 leading-relaxed mb-4">
+                    Setiap bab tidak hanya menyajikan teks hadis berharakat dan terjemahan, tetapi juga syarah (penjelasan) per kata yang disesuaikan dengan daya nalar santri tingkat Aliyah. Santri tidak hanya menghafal, tetapi memahami <em>maqashid</em> (tujuan) di balik setiap perintah dan larangan terkait birrul walidain, hak tetangga, dan ukhuwah islamiyah.
+                </p>
+                <p class="text-slate-400 text-sm italic">
+                    *Dilengkapi 2 bab tambahan untuk Evaluasi Kompetensi dan Glosarium, menjadikan total 16 bab pembelajaran yang terstruktur.
+                </p>
+        </div>
+    </section>
+
+    <!-- Penulis Profile -->
+    <section id="penulis" class="py-20 px-4">
+        <div class="max-w-4xl mx-auto text-center">
+            <h2 class="text-3xl font-bold text-gold mb-10">Pendidik</h2>
+            <div class="bg-slate-800/50 p-8 rounded-2xl border border-slate-700">
+                <div class="author-photo-wrapper">
+                    <div class="author-photo">
+                        <img 
+                            src="photo-penulis.jpg" 
+                            alt="Foto In'amul Hasan, S.Ag., M.Si." 
+                            onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+                        >
+                        <div class="author-photo-fallback" style="display:none;">IH</div>
+                    </div>
+                </div>
+
+                <h3 class="text-2xl font-bold text-white mb-2">In’amul Hasan, S.Ag., M.Si.</h3>
+                <p class="text-gold mb-6">Akademisi & Pendidik</p>
+                <p class="text-slate-300 leading-relaxed text-left md:text-center max-w-3xl mx-auto">
+                    In’amul Hasan, S.Ag., M.Si. merupakan seorang akademisi dan pendidik yang bermukim di Diniyah Limo Jurai. Ia menamatkan pendidikan formal tingkat MTs & MA di Pondok Pesantren Diniyah Limo Jurai (2009 - 2016). Menyelesaikan pendidikan S-1 di UIN Sunan Kalijaga-Yogyakarta pada Program Studi Ilmu Hadis (2020) melalui Program Beasiswa Santri Berprestasi (PBSB) Kementerian Agama RI. Pendidikan S-2 di Universitas Indonesia pada Program Studi Kajian Timur Tengah (2024) melalui beasiswa dari Lembaga Pengelola Dana Keuangan (LPDP) Kementrian Keuangan RI. Ia memiliki pengalaman mengajar kitab kuning (turats) di bidang Hadis, Tafsir, Akidah, dan Qawa'id (Nahwu-Sharaf). Selain itu, ia cukup aktif memproduksi beberapa tulisan yang tersebar di berbagai media dalam bentuk: artikel ilmiah (jurnal), opini, resensi buku dan catatan perjalanan.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Analisis Perbandingan -->
+    <section id="analisis" class="py-20 px-4 bg-slate-900/50">
+        <div class="max-w-7xl mx-auto">
+            <h2 class="text-3xl font-bold text-center text-gold mb-4">Analisis Perbandingan: Al-Birr wa Al-Silah Klasik vs Modern</h2>
+            <p class="text-center text-slate-400 mb-12 max-w-2xl mx-auto">Memetakan relevansi hadis Subulus Salam dalam konteks kehidupan pelajar Madrasah Aliyah masa kini.</p>
+            
+            <div class="overflow-x-auto rounded-xl border border-slate-700">
+                <table class="w-full text-left border-collapse">
+                    <thead>
+                        <tr class="bg-slate-800">
+                            <th class="p-4 border-b border-slate-700 text-gold w-1/5">Aspek (Bab)</th>
+                            <th class="p-4 border-b border-slate-700 text-gold w-1/4">Konsep dalam Subulus Salam</th>
+                            <th class="p-4 border-b border-slate-700 text-gold w-1/4">Implementasi Tradisional</th>
+                            <th class="p-4 border-b border-slate-700 text-gold w-1/4">Implementasi Modern di Madrasah</th>
+                        </tr>
+                    </thead>
+                    <tbody class="text-slate-300 text-sm">
+                        <tr class="hover:bg-slate-800/50 transition">
+                            <td class="p-4 border-b border-slate-700 font-semibold text-white">Bab 1 & 2: Silaturahmi</td>
+                            <td class="p-4 border-b border-slate-700">Keberkahan usia dengan menyambung tali kekerabatan dan ancaman memutusnya.</td>
+                            <td class="p-4 border-b border-slate-700">Berkunjung langsung ke rumah sanak saudara saat hari raya atau ada hajatan.</td>
+                            <td class="p-4 border-b border-slate-700">Mengirim pesan/video call ke keluarga yang merantau, berbagi rezeki via transfer digital, mendoakan di media sosial.</td>
+                        </tr>
+                        <tr class="hover:bg-slate-800/50 transition">
+                            <td class="p-4 border-b border-slate-700 font-semibold text-white">Bab 3 & 4: Birrul Walidain</td>
+                            <td class="p-4 border-b border-slate-700">Bakti kepada orang tua sebagai jalan meraih ridha Allah dan larangan durhaka.</td>
+                            <td class="p-4 border-b border-slate-700">Mencium tangan sebelum pergi, membantu pekerjaan rumah, tidak membantah.</td>
+                            <td class="p-4 border-b border-slate-700">Mengajarkan orang tua cara menggunakan teknologi dengan sabar, tidak mempublikasikan aib keluarga di internet.</td>
+                        </tr>
+                        <tr class="hover:bg-slate-800/50 transition">
+                            <td class="p-4 border-b border-slate-700 font-semibold text-white">Bab 5: Hak Tetangga</td>
+                            <td class="p-4 border-b border-slate-700">Mencintai untuk tetangga apa yang dicintai untuk diri sendiri.</td>
+                            <td class="p-4 border-b border-slate-700">Mengirimkan makanan ke rumah tetangga sebelah, menjaga keamanan lingkungan.</td>
+                            <td class="p-4 border-b border-slate-700">Tidak membuat kebisingan yang mengganggu tetangga kos/apartemen, memberi hadiah via ojek online, tidak bergosip di grup WA warga.</td>
+                        </tr>
+                        <tr class="hover:bg-slate-800/50 transition">
+                            <td class="p-4 border-b border-slate-700 font-semibold text-white">Bab 11 & 12: Berbagi & Meringankan Beban</td>
+                            <td class="p-4 border-b border-slate-700">Anjuran memperbanyak kuah makanan dan memudahkan urusan muslim lain.</td>
+                            <td class="p-4 border-b border-slate-700">Memberi makan tetangga yang kelaparan, membantu angkat berat tetangga.</td>
+                            <td class="p-4 border-b border-slate-700">Berdonasi via platform crowdfunding, berbagi catatan pelajaran digital kepada teman yang sakit/tertinggal.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <!-- Daftar Bab -->
+    <section id="daftar-bab" class="py-20 px-4">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-12">
+                <h2 class="text-4xl font-bold font-arabic text-gold mb-2">كتاب الجامع - باب البر والصلة</h2>
+                <p class="text-slate-400">Setiap bab dilengkapi dengan hadis berharakat, terjemahan, dan syarah per kata interaktif.</p>
+                <p class="text-xs text-slate-500 mt-2">🔗 Setiap bab akan terbuka di tab baru</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+                <!-- Bab 1 -->
+                <a href="1.html" target="_blank" rel="noopener noreferrer" class="card-hover block bg-slate-800 p-6 rounded-xl border border-slate-700">
+                    <div class="flex items-center justify-between mb-2">
+                        <div class="text-xs text-gold font-semibold">BAB 01</div>
+                        <svg class="w-4 h-4 text-slate-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-arabic text-white mb-3 leading-relaxed">يُبَارِكُ اللَّهُ فِي الْعُمْرِ بِصِلَةِ الرَّحِمِ</h3>
+                    <p class="text-sm text-slate-400">Keberkahan Usia dengan Silaturahmi</p>
+                </a>
+                <!-- Bab 2 -->
+                <a href="2.html" target="_blank" rel="noopener noreferrer" class="card-hover block bg-slate-800 p-6 rounded-xl border border-slate-700">
+                    <div class="flex items-center justify-between mb-2">
+                        <div class="text-xs text-gold font-semibold">BAB 02</div>
+                        <svg class="w-4 h-4 text-slate-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-arabic text-white mb-3 leading-relaxed">عُقُوبَةُ قَاطِعِ الرَّحِمِ</h3>
+                    <p class="text-sm text-slate-400">Ancaman bagi Pemutus Silaturahmi</p>
+                </a>
+                <!-- Bab 3 -->
+                <a href="3.html" target="_blank" rel="noopener noreferrer" class="card-hover block bg-slate-800 p-6 rounded-xl border border-slate-700">
+                    <div class="flex items-center justify-between mb-2">
+                        <div class="text-xs text-gold font-semibold">BAB 03</div>
+                        <svg class="w-4 h-4 text-slate-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-arabic text-white mb-3 leading-relaxed">النَّهْيُ عَنْ عُقُوقِ الْوَالِدَيْنِ</h3>
+                    <p class="text-sm text-slate-400">Larangan Durhaka kepada Orang Tua</p>
+                </a>
+                <!-- Bab 4 -->
+                <a href="4.html" target="_blank" rel="noopener noreferrer" class="card-hover block bg-slate-800 p-6 rounded-xl border border-slate-700">
+                    <div class="flex items-center justify-between mb-2">
+                        <div class="text-xs text-gold font-semibold">BAB 04</div>
+                        <svg class="w-4 h-4 text-slate-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-arabic text-white mb-3 leading-relaxed">بِرُّ الْوَالِدَيْنِ مِنْ رِضَى اللَّهِ</h3>
+                    <p class="text-sm text-slate-400">Bakti Orang Tua sebagai Jalan Ridha Allah</p>
+                </a>
+                <!-- Bab 5 -->
+                <a href="5.html" target="_blank" rel="noopener noreferrer" class="card-hover block bg-slate-800 p-6 rounded-xl border border-slate-700">
+                    <div class="flex items-center justify-between mb-2">
+                        <div class="text-xs text-gold font-semibold">BAB 05</div>
+                        <svg class="w-4 h-4 text-slate-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-arabic text-white mb-3 leading-relaxed">حَقُّ الْجَارِ أَنْ يُحِبَّ لَهُ مَا يُحِبُّ لِنَفْسِهِ</h3>
+                    <p class="text-sm text-slate-400">Hak Tetangga: Mencintai untuknya Apa yang Dicintai untuk Diri Sendiri</p>
+                </a>
+                <!-- Bab 6 -->
+                <a href="6.html" target="_blank" rel="noopener noreferrer" class="card-hover block bg-slate-800 p-6 rounded-xl border border-slate-700">
+                    <div class="flex items-center justify-between mb-2">
+                        <div class="text-xs text-gold font-semibold">BAB 06</div>
+                        <svg class="w-4 h-4 text-slate-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-arabic text-white mb-3 leading-relaxed">أَعْظَمُ الذُّنُوبِ أَنْ تَجْعَلَ لِلَّهِ نِدًّا</h3>
+                    <p class="text-sm text-slate-400">Dosa Terbesar: Menyekutukan Allah</p>
+                </a>
+                <!-- Bab 7 -->
+                <a href="7.html" target="_blank" rel="noopener noreferrer" class="card-hover block bg-slate-800 p-6 rounded-xl border border-slate-700">
+                    <div class="flex items-center justify-between mb-2">
+                        <div class="text-xs text-gold font-semibold">BAB 07</div>
+                        <svg class="w-4 h-4 text-slate-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-arabic text-white mb-3 leading-relaxed">مِنَ الْكَبَائِرِ أَنْ يَسُبَّ الرَّجُلُ أَبَا الرَّجُلِ فَيَسُبَّ أَبَاهُ</h3>
+                    <p class="text-sm text-slate-400">Dosa Besar: Mencela Ayah Orang Lain</p>
+                </a>
+                <!-- Bab 8 -->
+                <a href="8.html" target="_blank" rel="noopener noreferrer" class="card-hover block bg-slate-800 p-6 rounded-xl border border-slate-700">
+                    <div class="flex items-center justify-between mb-2">
+                        <div class="text-xs text-gold font-semibold">BAB 08</div>
+                        <svg class="w-4 h-4 text-slate-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-arabic text-white mb-3 leading-relaxed">بِمَاذَا يَزُولُ التَّهَاجُرُ بَيْنَ الْأَخَوَيْنِ</h3>
+                    <p class="text-sm text-slate-400">Cara Menghilangkan Permusuhan Antar Saudara</p>
+                </a>
+                <!-- Bab 9 -->
+                <a href="9.html" target="_blank" rel="noopener noreferrer" class="card-hover block bg-slate-800 p-6 rounded-xl border border-slate-700">
+                    <div class="flex items-center justify-between mb-2">
+                        <div class="text-xs text-gold font-semibold">BAB 09</div>
+                        <svg class="w-4 h-4 text-slate-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-arabic text-white mb-3 leading-relaxed">كُلُّ مَعْرُوفٍ صَدَقَةٌ</h3>
+                    <p class="text-sm text-slate-400">Setiap Kebaikan adalah Sedekah</p>
+                </a>
+                <!-- Bab 10 -->
+                <a href="10.html" target="_blank" rel="noopener noreferrer" class="card-hover block bg-slate-800 p-6 rounded-xl border border-slate-700">
+                    <div class="flex items-center justify-between mb-2">
+                        <div class="text-xs text-gold font-semibold">BAB 10</div>
+                        <svg class="w-4 h-4 text-slate-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-arabic text-white mb-3 leading-relaxed">لَا تَحْقِرَنَّ مِنَ الْمَعْرُوفِ شَيْئًا</h3>
+                    <p class="text-sm text-slate-400">Jangan Meremehkan Kebaikan Sekecil Apa Pun</p>
+                </a>
+                <!-- Bab 11 -->
+                <a href="11.html" target="_blank" rel="noopener noreferrer" class="card-hover block bg-slate-800 p-6 rounded-xl border border-slate-700">
+                    <div class="flex items-center justify-between mb-2">
+                        <div class="text-xs text-gold font-semibold">BAB 11</div>
+                        <svg class="w-4 h-4 text-slate-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-arabic text-white mb-3 leading-relaxed">إِذَا طَبَخْتَ مَرَقَةً فَأَكْثِرْ مَاءَهَا</h3>
+                    <p class="text-sm text-slate-400">Anjuran Memperbanyak Kuah Saat Memasak untuk Berbagi</p>
+                </a>
+                <!-- Bab 12 -->
+                <a href="12.html" target="_blank" rel="noopener noreferrer" class="card-hover block bg-slate-800 p-6 rounded-xl border border-slate-700">
+                    <div class="flex items-center justify-between mb-2">
+                        <div class="text-xs text-gold font-semibold">BAB 12</div>
+                        <svg class="w-4 h-4 text-slate-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-arabic text-white mb-3 leading-relaxed">التَّرْغِيبُ فِي التَّفْرِيجِ عَنِ الْمُسْلِمِ وَالتَّيْسِيرِ عَلَيْهِ</h3>
+                    <p class="text-sm text-slate-400">Anjuran Meringankan Beban Saudara Muslim</p>
+                </a>
+                <!-- Bab 13 -->
+                <a href="13.html" target="_blank" rel="noopener noreferrer" class="card-hover block bg-slate-800 p-6 rounded-xl border border-slate-700">
+                    <div class="flex items-center justify-between mb-2">
+                        <div class="text-xs text-gold font-semibold">BAB 13</div>
+                        <svg class="w-4 h-4 text-slate-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-arabic text-white mb-3 leading-relaxed">الدَّالُّ عَلَى الْخَيْرِ كَفَاعِلِهِ</h3>
+                    <p class="text-sm text-slate-400">Penunjuk Kebaikan Seperti Pelakunya</p>
+                </a>
+                <!-- Bab 14 -->
+                <a href="14.html" target="_blank" rel="noopener noreferrer" class="card-hover block bg-slate-800 p-6 rounded-xl border border-slate-700">
+                    <div class="flex items-center justify-between mb-2">
+                        <div class="text-xs text-gold font-semibold">BAB 14</div>
+                        <svg class="w-4 h-4 text-slate-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-arabic text-white mb-3 leading-relaxed">مَنِ اسْتَعَاذَ وَسَأَلَ بِاللَّهِ أَعِذْهُ وَأَعْطِهِ</h3>
+                    <p class="text-sm text-slate-400">Meminta Perlindungan dan Pemberian atas Nama Allah</p>
+                </a>
+                <!-- Bab 15 -->
+                <a href="15.html" target="_blank" rel="noopener noreferrer" class="card-hover block bg-slate-800 p-6 rounded-xl border border-slate-700">
+                    <div class="flex items-center justify-between mb-2">
+                        <div class="text-xs text-gold font-semibold">BAB 15</div>
+                        <svg class="w-4 h-4 text-slate-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-arabic text-white mb-3 leading-relaxed">التَّقْوِيمُ وَالتَّدْرِيبَاتُ</h3>
+                    <p class="text-sm text-slate-400">Evaluasi & Uji Kompetensi Akhir</p>
+                </a>
+                <!-- Bab 16 -->
+                <a href="16.html" target="_blank" rel="noopener noreferrer" class="card-hover block bg-slate-800 p-6 rounded-xl border border-slate-700">
+                    <div class="flex items-center justify-between mb-2">
+                        <div class="text-xs text-gold font-semibold">BAB 16</div>
+                        <svg class="w-4 h-4 text-slate-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-arabic text-white mb-3 leading-relaxed">الْمُفْرَدَاتُ وَالْمَرَاجِعُ</h3>
+                    <p class="text-sm text-slate-400">Glosarium & Daftar Pustaka</p>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-slate-900 border-t border-slate-800 py-12 px-4">
+        <div class="max-w-6xl mx-auto grid md:grid-cols-3 gap-8">
+            <div>
+                <h3 class="text-gold font-bold text-lg mb-4 font-arabic">الحديث للفصل الرابع ب</h3>
+                <p class="text-slate-400 text-sm leading-relaxed">
+                    Buku panduan hadis untuk tingkat Madrasah Aliyah, mengupas tuntas bab Al-Birr wash-Shilah dari Kitab Subulus Salam dengan pendekatan kontekstual dan interaktif.
+                </p>
+            </div>
+            <div>
+                <h3 class="text-white font-bold mb-4">Hubungi Penulis</h3>
+                <p class="text-slate-400 text-sm mb-4">Terhubung untuk diskusi, kolaborasi, atau pertanyaan seputar materi pembelajaran.</p>
+                
+                <!-- Social Media Links dengan Logo Asli -->
+                <ul class="space-y-3">
+                    <!-- Instagram -->
+                    <li>
+                        <a href="http://www.instagram.com/hassan_elmun.im" target="_blank" rel="noopener noreferrer" class="flex items-center gap-3 text-slate-300 hover:text-white transition group">
+                            <span class="social-icon instagram">
+                                <svg viewBox="0 0 24 24" fill="white" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+                                </svg>
+                            </span>
+                            <span class="group-hover:text-white">@hassan_elmun.im</span>
+                        </a>
+                    </li>
+                    <!-- WhatsApp -->
+                    <li>
+                        <a href="http://wa.me/6282390819152" target="_blank" rel="noopener noreferrer" class="flex items-center gap-3 text-slate-300 hover:text-white transition group">
+                            <span class="social-icon whatsapp">
+                                <svg viewBox="0 0 24 24" fill="white" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+                                </svg>
+                            </span>
+                            <span class="group-hover:text-white">+62 823-9081-9152</span>
+                        </a>
+                    </li>
+                    <!-- Facebook -->
+                    <li>
+                        <a href="http://m.facebook.com/comando.ex" target="_blank" rel="noopener noreferrer" class="flex items-center gap-3 text-slate-300 hover:text-white transition group">
+                            <span class="social-icon facebook">
+                                <svg viewBox="0 0 24 24" fill="white" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
+                                </svg>
+                            </span>
+                            <span class="group-hover:text-white">In'amul Hasan</span>
+                        </a>
+                    </li>
+                    <!-- Email -->
+                    <li>
+                        <a href="mailto:inamul.hasan@ui.ac.id" class="flex items-center gap-3 text-slate-300 hover:text-white transition group">
+                            <span class="social-icon email">
+                                <svg viewBox="0 0 24 24" fill="#0f172a" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/>
+                                </svg>
+                            </span>
+                            <span class="group-hover:text-white">inamul.hasan@ui.ac.id</span>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+            <div>
+                <h3 class="text-white font-bold mb-4">Tautan Cepat</h3>
+                <ul class="text-sm space-y-2 text-slate-300">
+                    <li><a href="#filosofi" class="hover:text-gold transition">Filosofi Buku</a></li>
+                    <li><a href="#penulis" class="hover:text-gold transition">Profil Penulis</a></li>
+                    <li><a href="#analisis" class="hover:text-gold transition">Analisis Kontekstual</a></li>
+                    <li><a href="#daftar-bab" class="hover:text-gold transition">Daftar 16 Bab</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="max-w-6xl mx-auto mt-12 pt-8 border-t border-slate-800 text-center text-slate-500 text-sm">
+            <p class="font-arabic text-lg text-gold mb-2">الحديث للفصل الرابع ب</p>
+            <p>© 2026 MAS Diniyah Limo Jurai. Hak Cipta Dilindungi.</p>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const coverImages = document.querySelectorAll('.book-cover img');
+            coverImages.forEach(function(img) {
+                img.addEventListener('error', function() {
+                    this.style.display = 'none';
+                    const fallback = this.nextElementSibling;
+                    if (fallback && fallback.classList.contains('book-cover-fallback')) {
+                        fallback.style.display = 'flex';
+                    }
+                });
+            });
+
+            const authorImages = document.querySelectorAll('.author-photo img');
+            authorImages.forEach(function(img) {
+                img.addEventListener('error', function() {
+                    this.style.display = 'none';
+                    const fallback = this.nextElementSibling;
+                    if (fallback && fallback.classList.contains('author-photo-fallback')) {
+                        fallback.style.display = 'flex';
+                    }
+                });
+            });
+        });
+    </script>
+
+</body>
+</html>

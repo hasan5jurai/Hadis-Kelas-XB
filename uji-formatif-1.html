@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الاختبار التكويني الباب الأول | الحديث للفصل الرابع ب</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Scheherazade+New:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        body { 
+            font-family: 'Plus Jakarta Sans', 'Amiri', sans-serif; 
+            background-color: #0f172a; 
+            color: #f8fafc; 
+        }
+        .font-arabic { 
+            font-family: 'Amiri', 'Scheherazade New', serif; 
+            line-height: 2.2;
+        }
+        .text-gold { color: #fbbf24; }
+        .bg-gold { background-color: #fbbf24; }
+        .border-gold { border-color: #fbbf24; }
+        
+        .card-section {
+            background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+            border: 1px solid #334155;
+        }
+        
+        .option-btn {
+            transition: all 0.3s ease;
+            cursor: pointer;
+            text-align: right;
+        }
+        .option-btn:hover:not(.selected):not(.correct):not(.wrong) {
+            border-color: #fbbf24;
+            background-color: rgba(251, 191, 36, 0.05);
+            transform: translateX(-5px);
+        }
+        .option-btn.selected {
+            border-color: #fbbf24;
+            background-color: rgba(251, 191, 36, 0.15);
+        }
+        .option-btn.correct {
+            border-color: #10b981;
+            background-color: rgba(16, 185, 129, 0.15);
+        }
+        .option-btn.wrong {
+            border-color: #ef4444;
+            background-color: rgba(239, 68, 68, 0.15);
+        }
+        
+        .progress-fill {
+            transition: width 0.5s ease;
+        }
+        
+        .nav-dot {
+            transition: all 0.3s ease;
+        }
+        .nav-dot.active {
+            background-color: #fbbf24;
+            transform: scale(1.2);
+        }
+        .nav-dot.answered {
+            background-color: #10b981;
+        }
+        .nav-dot.wrong-answered {
+            background-color: #ef4444;
+        }
+        
+        .fade-in {
+            animation: fadeIn 0.5s ease;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .result-card {
+            animation: slideUp 0.6s ease;
+        }
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        /* تنسيق خاص للنصوص العربية */
+        .arabic-text {
+            font-family: 'Amiri', 'Scheherazade New', serif;
+            line-height: 2;
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <!-- Header -->
+    <header class="border-b border-slate-800 bg-slate-900/80 backdrop-blur-md sticky top-0 z-50">
+        <div class="max-w-5xl mx-auto px-4 py-4 flex justify-between items-center">
+            <div class="flex items-center space-x-4 space-x-reverse">
+                <a href="index.html" class="flex items-center space-x-3 space-x-reverse hover:opacity-80 transition">
+                    <div class="w-10 h-10 rounded-full bg-gold flex items-center justify-center text-slate-900 font-bold arabic-text text-xl">ح</div>
+                    <span class="text-lg font-semibold text-gold arabic-text hidden sm:inline">الحديث للفصل الرابع ب</span>
+                </a>
+            </div>
+            <nav class="flex items-center space-x-3 space-x-reverse text-sm">
+                <a href="index.html" class="text-slate-300 hover:text-gold transition px-3 py-2 rounded-lg hover:bg-slate-800 arabic-text">
+                    <span class="hidden md:inline">الرئيسية</span>
+                    <svg class="w-5 h-5 md:hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"></path>
+                    </svg>
+                </a>
+                <span class="text-slate-600">|</span>
+                <a href="1.html" class="text-slate-300 hover:text-gold transition px-3 py-2 rounded-lg hover:bg-slate-800 arabic-text">
+                    <span class="hidden md:inline">مادة الباب الأول</span>
+                    <svg class="w-5 h-5 md:hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path>
+                    </svg>
+                </a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="py-12 px-4 border-b border-slate-800">
+        <div class="max-w-5xl mx-auto text-center">
+            <div class="inline-block px-4 py-1 rounded-full bg-slate-800 text-gold text-xs font-semibold tracking-wider uppercase mb-4 arabic-text">معهد دينية ليمو جوراي</div>
+            <h1 class="text-3xl md:text-4xl font-bold text-gold mb-2 arabic-text">التقييم التعليمي</h1>
+            <h2 class="text-2xl md:text-3xl font-bold text-white mb-4 arabic-text">الاختبار التكويني - الباب الأول</h2>
+            <p class="text-xl arabic-text text-gold mb-2">يُبَارِكُ اللَّهُ فِي الْعُمْرِ بِصِلَةِ الرَّحِمِ</p>
+            <p class="text-slate-400 max-w-3xl mx-auto arabic-text">بركة العمر بصلة الرحم: المتن، والترجمة، وشرح سبل السلام</p>
+        </div>
+    </section>
+
+    <!-- Quiz Section -->
+    <section class="py-12 px-4">
+        <div class="max-w-4xl mx-auto">
+            
+            <!-- Progress Bar -->
+            <div class="mb-8">
+                <div class="flex justify-between items-center mb-3 arabic-text">
+                    <span class="text-sm text-slate-400">التقدم: <span id="progress-text" class="text-gold font-semibold">٠/١٠</span></span>
+                    <span class="text-sm text-slate-400">السؤال <span id="current-q" class="text-gold font-semibold">١</span> من ١٠</span>
+                </div>
+                <div class="w-full bg-slate-800 rounded-full h-2 overflow-hidden">
+                    <div id="progress-bar" class="progress-fill bg-gold h-full rounded-full" style="width: 0%"></div>
+                </div>
+                
+                <!-- Navigation Dots -->
+                <div class="flex justify-center gap-2 mt-4 flex-wrap">
+                    <div class="nav-dot w-3 h-3 rounded-full bg-slate-700 active" data-q="0"></div>
+                    <div class="nav-dot w-3 h-3 rounded-full bg-slate-700" data-q="1"></div>
+                    <div class="nav-dot w-3 h-3 rounded-full bg-slate-700" data-q="2"></div>
+                    <div class="nav-dot w-3 h-3 rounded-full bg-slate-700" data-q="3"></div>
+                    <div class="nav-dot w-3 h-3 rounded-full bg-slate-700" data-q="4"></div>
+                    <div class="nav-dot w-3 h-3 rounded-full bg-slate-700" data-q="5"></div>
+                    <div class="nav-dot w-3 h-3 rounded-full bg-slate-700" data-q="6"></div>
+                    <div class="nav-dot w-3 h-3 rounded-full bg-slate-700" data-q="7"></div>
+                    <div class="nav-dot w-3 h-3 rounded-full bg-slate-700" data-q="8"></div>
+                    <div class="nav-dot w-3 h-3 rounded-full bg-slate-700" data-q="9"></div>
+                </div>
+            </div>
+
+            <!-- Quiz Container -->
+            <div id="quiz-container" class="card-section rounded-2xl p-8">
+                <!-- سيتم عرض الأسئلة هنا بواسطة JavaScript -->
+            </div>
+
+            <!-- Navigation Buttons -->
+            <div class="flex justify-between items-center mt-6">
+                <button id="next-btn" class="px-6 py-3 rounded-full bg-gold text-slate-900 font-bold hover:bg-yellow-400 transition arabic-text">
+                    التالي ←
+                </button>
+                <button id="prev-btn" class="px-6 py-3 rounded-full border border-slate-700 text-slate-300 hover:border-gold hover:text-gold transition disabled:opacity-30 disabled:cursor-not-allowed arabic-text" disabled>
+                    → السابق
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Result Section (Hidden by default) -->
+    <section id="result-section" class="py-12 px-4 hidden">
+        <div class="max-w-3xl mx-auto">
+            <div class="result-card card-section rounded-2xl p-10 text-center">
+                <div id="result-icon" class="w-24 h-24 mx-auto rounded-full flex items-center justify-center mb-6">
+                    <!-- سيتم عرض الأيقونة هنا بواسطة JavaScript -->
+                </div>
+                <h2 class="text-3xl font-bold text-gold mb-4 arabic-text">نتيجة تقييمك</h2>
+                <div class="text-6xl font-bold text-white mb-2">
+                    <span id="score-display">٠</span><span class="text-slate-500">/١٠</span>
+                </div>
+                <p id="result-message" class="text-slate-300 mb-8 text-lg arabic-text">
+                    واصل التعلم لتعزيز فهمك.
+                </p>
+                
+                <!-- Detail Jawaban -->
+                <div id="answer-summary" class="text-right mb-8 bg-slate-800/50 rounded-xl p-6">
+                    <h3 class="text-gold font-bold mb-4 text-center arabic-text">ملخص الإجابات</h3>
+                    <div id="summary-list" class="space-y-2">
+                        <!-- سيتم عرضه بواسطة JavaScript -->
+                    </div>
+                </div>
+
+                <div class="flex flex-wrap justify-center gap-4">
+                    <button id="retry-btn" class="px-8 py-3 rounded-full bg-gold text-slate-900 font-bold hover:bg-yellow-400 transition shadow-lg shadow-yellow-500/20 arabic-text">
+                        🔄 إعادة الاختبار
+                    </button>
+                    <a href="index.html" class="px-8 py-3 rounded-full border border-gold text-gold font-bold hover:bg-gold hover:text-slate-900 transition arabic-text">
+                        🏠 العودة إلى الرئيسية
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="border-t border-slate-800 py-8 px-4 mt-12">
+        <div class="max-w-5xl mx-auto text-center">
+            <p class="text-gold font-bold text-xl arabic-text mb-2">الحديث للفصل الرابع ب</p>
+            <p class="text-slate-500 text-sm mb-2 arabic-text">© ٢٠٢٦ معهد دينية ليمو جوراي. جميع الحقوق محفوظة.</p>
+            <p class="text-slate-400 text-sm arabic-text">المؤلف: إنعام الحسن، S.Ag., M.Si. | للتواصل: <a href="mailto:inamul.hasan@ui.ac.id" class="text-gold hover:underline">inamul.hasan@ui.ac.id</a></p>
+        </div>
+    </footer>
+
+    <script>
+        // ============================================================
+        // بيانات أسئلة الاختبار التكويني - الباب الأول
+        // الموضوع: بركة العمر بصلة الرحم
+        // ============================================================
+        const questions = [
+            {
+                question: "مَنْ رَوَى حَدِيثَ «مَنْ أَحَبَّ أَنْ يُبْسَطَ لَهُ فِي رِزْقِهِ، وَأَنْ يُنْسَأَ فِي أَثَرِهِ، فَلْيَصِلْ رَحِمَهُ» الَّذِي أَخْرَجَهُ الْبُخَارِيُّ؟",
+                arabic: "مَنْ أَحَبَّ أَنْ يُبْسَطَ لَهُ فِي رِزْقِهِ، وَأَنْ يُنْسَأَ فِي أَثَرِهِ، فَلْيَصِلْ رَحِمَهُ",
+                options: [
+                    "عَبْدُ اللَّهِ بْنُ عُمَرَ رَضِيَ اللَّهُ عَنْهُ",
+                    "أَبُو هُرَيْرَةَ رَضِيَ اللَّهُ عَنْهُ",
+                    "أَنَسُ بْنُ مَالِكٍ رَضِيَ اللَّهُ عَنْهُ",
+                    "عَائِشَةُ رَضِيَ اللَّهُ عَنْهَا"
+                ],
+                correct: 1,
+                explanation: "رَوَى هَذَا الْحَدِيثَ الْإِمَامُ الْبُخَارِيُّ عَنْ أَبِي هُرَيْرَةَ رَضِيَ اللَّهُ عَنْهُ، كَمَا وَرَدَ فِي مَتْنِ الْحَدِيثِ: «عَنْ أَبِي هُرَيْرَةَ رَضِيَ اللَّهُ عَنْهُ»."
+            },
+            {
+                question: "مَا مَعْنَى قَوْلِهِ «يُبْسَطَ لَهُ فِي رِزْقِهِ» فِي شَرْحِ سُبُلِ السَّلَامِ؟",
+                arabic: "يُبْسَطَ لَهُ فِي رِزْقِهِ",
+                options: [
+                    "يُبَارَكُ لَهُ فِي رِزْقِهِ",
+                    "يُوَسَّعُ لَهُ فِي رِزْقِهِ",
+                    "يُعْطَى رِزْقًا حَلَالًا",
+                    "يُبَاعَدُ عَنِ الْفَقْرِ"
+                ],
+                correct: 1,
+                explanation: "ذَكَرَ الشَّارِحُ فِي الشَّرْحِ: «أَيْ يُوَسِّعُ لَهُ فِيهِ»، أَيْ يُوسِّعُ لَهُ فِي رِزْقِهِ وَيُكْثِرُهُ."
+            },
+            {
+                question: "كَيْفَ تُقْرَأُ كَلِمَةُ «يُنْسَأَ» فِي الْحَدِيثِ، وَمَا مَعْنَاهَا؟",
+                arabic: "وَأَنْ يُنْسَأَ فِي أَثَرِهِ",
+                options: [
+                    "تُقْرَأُ بِالسِّينِ الْمُهْمَلَةِ وَتَعْنِي «يُعْطَى لَهُ»",
+                    "تُقْرَأُ بِالسِّينِ الْمُهْمَلَةِ وَتَعْنِي «يُؤَخَّرُ لَهُ / يُطَالُ»",
+                    "تُقْرَأُ بِالصَّادِ وَتَعْنِي «يُرْفَعُ»",
+                    "تُقْرَأُ بِالظَّاءِ وَتَعْنِي «يُخَلَّدُ»"
+                ],
+                correct: 1,
+                explanation: "ذَكَرَ الشَّارِحُ: «مِثْلُهُ مُغَيَّرُ صِيغَةٍ بِالسِّينِ الْمُهْمَلَةِ مُخَفَّفَةً، أَيْ يُؤَخَّرُ لَهُ»، أَيْ تُقْرَأُ بِالسِّينِ الْمُهْمَلَةِ وَتَعْنِي يُؤَخَّرُ لَهُ فِي أَجَلِهِ."
+            },
+            {
+                question: "بِحَسَبِ رِوَايَةِ التِّرْمِذِيِّ عَنْ أَبِي هُرَيْرَةَ، صِلَةُ الرَّحِمِ تُؤَدِّي إِلَى ثَلَاثَةِ أَشْيَاءَ، أَيُّهَا لَيْسَ مِنْهَا؟",
+                arabic: "أَنَّ صِلَةَ الرَّحِمِ مَحَبَّةٌ فِي الْأَهْلِ، مَثْرَاةٌ فِي الْمَالِ، مَنْسَأَةٌ فِي الْأَجَلِ",
+                options: [
+                    "مَحَبَّةٌ فِي الْأَهْلِ (الْمَوَدَّةُ فِي الْعَائِلَةِ)",
+                    "مَثْرَاةٌ فِي الْمَالِ (تَكْثِيرُ الْمَالِ)",
+                    "مَنْسَأَةٌ فِي الْأَجَلِ (تَأْخِيرُ الْأَجَلِ / إِطَالَتُهُ)",
+                    "ذُرِّيَّةٌ صَالِحَةٌ (الْوَلَدُ الصَّالِحُ)"
+                ],
+                correct: 3,
+                explanation: "ذَكَرَ حَدِيثُ التِّرْمِذِيِّ ثَلَاثَةَ أَشْيَاءَ: الْمَحَبَّةُ فِي الْأَهْلِ، وَمَثْرَاةُ الْمَالِ، وَمَنْسَأَةُ الْأَجَلِ. أَمَّا الذُّرِّيَّةُ الصَّالِحَةُ فَلَيْسَتْ جُزْءًا مِنْ رِوَايَةِ التِّرْمِذِيِّ، وَإِنْ كَانَتْ مَذْكُورَةً فِي شَرْحِ ابْنِ التِّينِ."
+            },
+            {
+                question: "بِحَسَبَ ابْنِ التِّينِ، ظَاهِرُ الْحَدِيثِ يُعَارِضُ آيَةً مِنَ الْقُرْآنِ الْكَرِيمِ، وَمَا هِيَ؟",
+                arabic: "فَإِذَا جَاءَ أَجَلُهُمْ لَا يَسْتَأْخِرُونَ سَاعَةً وَلَا يَسْتَقْدِمُونَ",
+                options: [
+                    "سُورَةُ الْبَقَرَةِ: ٢",
+                    "سُورَةُ النِّسَاءِ: ٧٨",
+                    "سُورَةُ الْأَعْرَافِ: ٣٤",
+                    "سُورَةُ يُونُسَ: ٤٩"
+                ],
+                correct: 2,
+                explanation: "الْآيَةُ هِيَ مِنْ سُورَةِ الْأَعْرَافِ آيَةِ ٣٤، وَنَصُّهَا: «فَإِذَا جَاءَ أَجَلُهُمْ لَا يَسْتَأْخِرُونَ سَاعَةً وَلَا يَسْتَقْدِمُونَ»، أَيْ: إِذَا حَانَ أَجَلُهُمْ لَا يُؤَخِّرُونَهُ لَحْظَةً وَلَا يُقَدِّمُونَهُ."
+            },
+            {
+                question: "بِحَسَبَ الْوَجْهِ الْأَوَّلِ مِنَ الْجَمْعِ الَّذِي ذَكَرَهُ ابْنُ التِّينِ، الزِّيَادَةُ فِي الْعُمْرِ كِنَايَةٌ عَنْ:",
+                arabic: "الزِّيَادَةُ كِنَايَةٌ عَنِ الْبَرَكَةِ فِي الْعُمْرِ بِسَبَبِ التَّوْفِيقِ لِلطَّاعَةِ",
+                options: [
+                    "زِيَادَةُ الْعُمْرِ الْمَادِّيِّ فِي الدُّنْيَا",
+                    "الْبَرَكَةِ فِي الْعُمْرِ بِسَبَبِ التَّوْفِيقِ لِلطَّاعَةِ وَ عِمَارَةِ الْوَقْتِ",
+                    "إِطَالَةِ الْعُمْرِ فِي الْآخِرَةِ",
+                    "كَثْرَةِ الْمَالِ وَالرِّزْقِ"
+                ],
+                correct: 1,
+                explanation: "شَرَحَ ابْنُ التِّينِ فَقَالَ: «الزِّيَادَةُ كِنَايَةٌ عَنِ الْبَرَكَةِ فِي الْعُمْرِ بِسَبَبِ التَّوْفِيقِ لِلطَّاعَةِ، وَعِمَارَةِ وَقْتِهِ بِمَا يَنْفَعُهُ فِي الْآخِرَةِ»."
+            },
+            {
+                question: "بِحَسَبَ الْوَجْهِ الثَّانِي، الزِّيَادَةُ فِي الْعُمْرِ حَقِيقِيَّةٌ بِالنِّسْبَةِ إِلَى عِلْمِ الْمَلَكِ الْمُوَكَّلِ بِالْعُمْرِ. وَمَاذَا يُسَمَّى هَذَا الْقَضَاءُ؟",
+                arabic: "الْقَضَاءُ الْمُعَلَّقُ",
+                options: [
+                    "الْقَضَاءُ الْمُبْرَمُ (الْقَضَاءُ الْقَطْعِيُّ)",
+                    "الْقَضَاءُ الْمُعَلَّقُ (الْقَضَاءُ الْمُتَعَلِّقُ بِعِلْمِ الْمَلَكِ)",
+                    "الْقَضَاءُ الْمَحْتُومُ (الْقَضَاءُ الْوَاجِبُ)",
+                    "الْقَضَاءُ الْمُطْلَقُ (الْقَضَاءُ الْعَامُّ)"
+                ],
+                correct: 1,
+                explanation: "ذَكَرَ الشَّارِحُ: «وَيُقَالُ لِلْأَوَّلِ الْقَضَاءُ الْمُعَلَّقُ»، أَيْ لِلْقَضَاءِ الْمُتَعَلِّقِ بِعِلْمِ الْمَلَكِ، لِأَنَّهُ يَحْتَمِلُ الزِّيَادَةَ وَالنَّقْصَ."
+            },
+            {
+                question: "مَاذَا فَسَّرَ الطِّيبِيُّ وَصَاحِبُ الْفَائِقِ كَلِمَةَ «أَثَر» فِي الْحَدِيثِ؟",
+                arabic: "فَإِنَّ الْأَثَرَ مَا يَتْبَعُ الشَّيْءَ فَإِذَا أُخِّرَ حَسُنَ أَنْ يُحْمَلَ عَلَى الذِّكْرِ الْحَسَنِ بَعْدَ فَقْدِ الْمَذْكُورِ",
+                options: [
+                    "الْعُمْرُ الْمَادِّيُّ لِلشَّخْصِ",
+                    "الرِّزْقُ الْمُوَسَّعُ",
+                    "الذِّكْرُ الْحَسَنُ وَالْأَثَرُ الْجَمِيلِ بَعْدَ الْوَفَاةِ",
+                    "الذُّرِّيَّةُ الصَّالِحَةُ"
+                ],
+                correct: 2,
+                explanation: "شَرَحَ الطِّيبِيُّ فَقَالَ: «الْأَثَرُ مَا يَتْبَعُ الشَّيْءَ فَإِذَا أُخِّرَ حَسُنَ أَنْ يُحْمَلَ عَلَى الذِّكْرِ الْحَسَنِ بَعْدَ فَقْدِ الْمَذْكُورِ»، أَيْ: الذِّكْرُ الْجَمِيلِ الَّذِي يَبْقَى بَعْدَ الْوَفَاةِ."
+            },
+            {
+                question: "بِحَسَبَ ابْنِ الْقَيِّمِ فِي كِتَابِ «الدَّاءِ وَالدَّوَاءِ»، حَقِيقَةُ عُمْرِ الْعَبْدِ وَحَيَاتِهِ هِيَ:",
+                arabic: "مُدَّةُ حَيَاةِ الْعَبْدِ وَعُمْرِهِ هِيَ: مَهْمَا كَانَ قَلْبُهُ مُقْبِلًا عَلَى اللَّهِ تَعَالَى",
+                options: [
+                    "طُولُ الْحَيَاةِ الْمَادِّيَّةِ مِنَ الْمِيلَادِ إِلَى الْوَفَاةِ",
+                    "مَا يَقْضِيهِ قَلْبُهُ فِي إِقْبَالِهِ عَلَى اللَّهِ وَذِكْرِهِ وَطَاعَتِهِ",
+                    "عَدَدُ السِّنِينَ الْمُسَجَّلَةِ فِي اللَّوْحِ الْمَحْفُوظِ",
+                    "مَرْحَلَةُ الشَّبَابِ إِلَى الشَّيْخُوخَةِ"
+                ],
+                correct: 1,
+                explanation: "قَالَ ابْنُ الْقَيِّمِ: «مُدَّةُ حَيَاةِ الْعَبْدِ وَعُمْرِهِ هِيَ: مَهْمَا كَانَ قَلْبُهُ مُقْبِلًا عَلَى اللَّهِ تَعَالَى، ذَاكِرًا لَهُ، مُطِيعًا غَيْرَ عَاصٍ، فَهَذِهِ هِيَ عُمْرُهُ وَحَيَاتُهُ»."
+            },
+            {
+                question: "أَيُّ مِمَّا يَلِي لَيْسَ مِنْ فَوَائِدِ الْحَدِيثِ عَنْ صِلَةِ الرَّحِمِ؟",
+                arabic: "فَوَائِدُ الْحَدِيثِ",
+                options: [
+                    "صِلَةُ الرَّحِمِ سَبَبٌ لِتَوْسِعَةِ الرِّزْقِ وَإِطَالَةِ الْعُمْرِ",
+                    "الزِّيَادَةُ فِي الْعُمْرِ قَدْ تَكُونُ بِالْبَرَكَةِ فِي الْوَقْتِ وَالتَّوْفِيقِ لِلطَّاعَةِ",
+                    "صِلَةُ الرَّحِمِ لَا تُسْتَحَبُّ إِلَّا لِمَنْ لَهُ أُسْرَةٌ وَعَائِلَةٌ",
+                    "حَقِيقَةُ عُمْرِ الْعَبْدِ هُوَ مَا يَقْضِيهِ فِي طَاعَةِ اللَّهِ وَذِكْرِهِ"
+                ],
+                correct: 2,
+                explanation: "عِبَارَةُ «صِلَةُ الرَّحِمِ لَا تُسْتَحَبُّ إِلَّا لِمَنْ لَهُ أُسْرَةٌ وَعَائِلَةٌ» لَيْسَتْ مِنْ فَوَائِدِ الْحَدِيثِ. فَصِلَةُ الرَّحِمِ مُسْتَحَبَّةٌ لِكُلِّ مُسْلِمٍ بِغَضِّ النَّظَرِ عَنْ حَالَتِهِ. أَمَّا الْفَوَائِدُ الصَّحِيحَةُ فَتَشْمَلُ: تَوْسِيعَ الرِّزْقِ، وَالْبَرَكَةَ فِي الْوَقْتِ، وَحَقِيقَةَ الْعُمْرِ فِي الطَّاعَةِ."
+            }
+        ];
+
+        // ============================================================
+        // إدارة الحالة
+        // ============================================================
+        let currentQuestion = 0;
+        let userAnswers = new Array(questions.length).fill(null);
+        let quizFinished = false;
+
+        // ============================================================
+        // عناصر DOM
+        // ============================================================
+        const quizContainer = document.getElementById('quiz-container');
+        const resultSection = document.getElementById('result-section');
+        const prevBtn = document.getElementById('prev-btn');
+        const nextBtn = document.getElementById('next-btn');
+        const retryBtn = document.getElementById('retry-btn');
+        const progressBar = document.getElementById('progress-bar');
+        const progressText = document.getElementById('progress-text');
+        const currentQDisplay = document.getElementById('current-q');
+        const navDots = document.querySelectorAll('.nav-dot');
+
+        // ============================================================
+        // دوال الأرقام العربية
+        // ============================================================
+        function toArabicNumerals(num) {
+            const arabicNumerals = ['٠', '١', '٢', '٣', '٤', '٥', '٦', '٧', '٨', '٩'];
+            return String(num).split('').map(d => arabicNumerals[parseInt(d)] || d).join('');
+        }
+
+        // ============================================================
+        // دوال العرض
+        // ============================================================
+        function renderQuestion() {
+            const q = questions[currentQuestion];
+            const userAnswer = userAnswers[currentQuestion];
+            
+            quizContainer.innerHTML = `
+                <div class="fade-in">
+                    <div class="flex items-center justify-between mb-6">
+                        <span class="text-xs font-bold text-gold bg-gold/10 px-3 py-1 rounded-full arabic-text">السؤال ${toArabicNumerals(currentQuestion + 1)}</span>
+                        <span class="text-xs text-slate-400 arabic-text">${userAnswer !== null ? '✓ تمت الإجابة' : '○ لم تتم الإجابة'}</span>
+                    </div>
+                    
+                    <h3 class="text-lg md:text-xl font-semibold text-white mb-4 leading-relaxed arabic-text">${q.question}</h3>
+                    
+                    ${q.arabic ? `
+                    <div class="bg-slate-800/50 border border-slate-700 rounded-xl p-5 mb-6 text-center">
+                        <p class="arabic-text text-xl md:text-2xl text-gold leading-loose">${q.arabic}</p>
+                    </div>
+                    ` : ''}
+                    
+                    <div class="space-y-3">
+                        ${q.options.map((opt, idx) => {
+                            let classes = 'option-btn w-full p-4 rounded-xl border border-slate-700 bg-slate-800/30';
+                            const letter = ['أ', 'ب', 'ج', 'د'][idx];
+                            let icon = `<span class="inline-block w-7 h-7 rounded-full border-2 border-slate-600 text-center leading-6 text-sm font-bold ml-3 arabic-text">${letter}</span>`;
+                            
+                            if (userAnswer === idx) {
+                                classes += ' selected';
+                                icon = `<span class="inline-block w-7 h-7 rounded-full bg-gold text-slate-900 text-center leading-6 text-sm font-bold ml-3 arabic-text">${letter}</span>`;
+                            }
+                            
+                            return `
+                                <button class="${classes}" data-idx="${idx}" onclick="selectAnswer(${idx})">
+                                    ${icon}
+                                    <span class="text-slate-200 arabic-text">${opt}</span>
+                                </button>
+                            `;
+                        }).join('')}
+                    </div>
+                    
+                    ${userAnswer !== null ? `
+                    <div class="mt-6 p-4 rounded-xl bg-slate-800/50 border-r-4 border-gold">
+                        <p class="text-sm text-gold font-bold mb-2 arabic-text">💡 التوضيح:</p>
+                        <p class="text-sm text-slate-300 leading-relaxed arabic-text">${q.explanation}</p>
+                    </div>
+                    ` : ''}
+                </div>
+            `;
+            
+            updateNavigation();
+        }
+
+        function selectAnswer(idx) {
+            if (quizFinished) return;
+            userAnswers[currentQuestion] = idx;
+            renderQuestion();
+        }
+
+        function updateNavigation() {
+            // تحديث التقدم
+            const answered = userAnswers.filter(a => a !== null).length;
+            progressText.textContent = `${toArabicNumerals(answered)}/١٠`;
+            currentQDisplay.textContent = toArabicNumerals(currentQuestion + 1);
+            progressBar.style.width = `${(answered / questions.length) * 100}%`;
+            
+            // تحديث النقاط
+            navDots.forEach((dot, idx) => {
+                dot.classList.remove('active', 'answered', 'wrong-answered');
+                if (idx === currentQuestion) {
+                    dot.classList.add('active');
+                } else if (userAnswers[idx] !== null) {
+                    if (userAnswers[idx] === questions[idx].correct) {
+                        dot.classList.add('answered');
+                    } else {
+                        dot.classList.add('wrong-answered');
+                    }
+                }
+            });
+            
+            // تحديث الأزرار
+            prevBtn.disabled = currentQuestion === 0;
+            
+            if (currentQuestion === questions.length - 1) {
+                nextBtn.textContent = '✓ انتهى وعرض النتائج';
+            } else {
+                nextBtn.textContent = 'التالي ←';
+            }
+        }
+
+        function showResult() {
+            quizFinished = true;
+            let score = 0;
+            userAnswers.forEach((ans, idx) => {
+                if (ans === questions[idx].correct) score++;
+            });
+            
+            // إخفاء الاختبار، عرض النتيجة
+            document.querySelector('section:nth-of-type(2)').classList.add('hidden');
+            resultSection.classList.remove('hidden');
+            
+            // عرض الدرجة
+            document.getElementById('score-display').textContent = toArabicNumerals(score);
+            
+            // عرض الأيقونة حسب الدرجة
+            const iconContainer = document.getElementById('result-icon');
+            let iconClass, iconContent;
+            if (score >= 8) {
+                iconClass = 'bg-emerald-500/20';
+                iconContent = '<svg class="w-14 h-14 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>';
+            } else if (score >= 5) {
+                iconClass = 'bg-yellow-500/20';
+                iconContent = '<svg class="w-14 h-14 text-yellow-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>';
+            } else {
+                iconClass = 'bg-red-500/20';
+                iconContent = '<svg class="w-14 h-14 text-red-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path></svg>';
+            }
+            iconContainer.className = `w-24 h-24 mx-auto rounded-full flex items-center justify-center mb-6 ${iconClass}`;
+            iconContainer.innerHTML = iconContent;
+            
+            // عرض الرسالة
+            const messageEl = document.getElementById('result-message');
+            if (score === 10) {
+                messageEl.textContent = "ما شاء الله، ممتاز! لقد فهمتَ مادة الباب الأول فهمًا جيدًا جدًا. واصل حماسك في التعلم!";
+            } else if (score >= 8) {
+                messageEl.textContent = "الحمد لله، نتيجة جيدة جدًا! لقد فهمتَ معظم المادة بشكل جيد.";
+            } else if (score >= 5) {
+                messageEl.textContent = "جيد! واصل التكرار والتعمق في شرح الحديث للفهم الأوفى.";
+            } else {
+                messageEl.textContent = "لا تيأس. أعد قراءة مادة الباب الأول وادرس الشرح كلمة كلمة بعناية، ثم حاول مرة أخرى.";
+            }
+            
+            // عرض الملخص
+            const summaryList = document.getElementById('summary-list');
+            summaryList.innerHTML = questions.map((q, idx) => {
+                const isCorrect = userAnswers[idx] === q.correct;
+                const userAns = userAnswers[idx] !== null ? q.options[userAnswers[idx]] : 'لم تتم الإجابة';
+                return `
+                    <div class="flex items-start gap-3 p-3 rounded-lg ${isCorrect ? 'bg-emerald-500/5' : 'bg-red-500/5'}">
+                        <span class="flex-shrink-0 w-6 h-6 rounded-full flex items-center justify-center text-xs font-bold ${isCorrect ? 'bg-emerald-500 text-white' : 'bg-red-500 text-white'}">
+                            ${isCorrect ? '✓' : '✗'}
+                        </span>
+                        <div class="flex-1 text-sm arabic-text">
+                            <p class="text-slate-300 mb-1"><strong class="text-white">السؤال ${toArabicNumerals(idx + 1)}:</strong> ${q.question.substring(0, 80)}${q.question.length > 80 ? '...' : ''}</p>
+                            <p class="text-xs ${isCorrect ? 'text-emerald-400' : 'text-red-400'}">
+                                إجابتك: ${userAns}
+                                ${!isCorrect ? `<br><span class="text-emerald-400">الإجابة الصحيحة: ${q.options[q.correct]}</span>` : ''}
+                            </p>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+            
+            // التمرير إلى الأعلى
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function resetQuiz() {
+            currentQuestion = 0;
+            userAnswers = new Array(questions.length).fill(null);
+            quizFinished = false;
+            resultSection.classList.add('hidden');
+            document.querySelector('section:nth-of-type(2)').classList.remove('hidden');
+            renderQuestion();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // ============================================================
+        // مستمعات الأحداث
+        // ============================================================
+        prevBtn.addEventListener('click', () => {
+            if (currentQuestion > 0) {
+                currentQuestion--;
+                renderQuestion();
+            }
+        });
+
+        nextBtn.addEventListener('click', () => {
+            if (currentQuestion < questions.length - 1) {
+                currentQuestion++;
+                renderQuestion();
+            } else {
+                // التحقق من الإجابات
+                const unanswered = userAnswers.filter(a => a === null).length;
+                if (unanswered > 0) {
+                    if (confirm(`لا يزال هناك ${toArabicNumerals(unanswered)} أسئلة لم تتم الإجابة عليها. هل تريد عرض النتيجة؟`)) {
+                        showResult();
+                    }
+                } else {
+                    showResult();
+                }
+            }
+        });
+
+        retryBtn.addEventListener('click', resetQuiz);
+
+        // النقر على نقاط التنقل
+        navDots.forEach((dot, idx) => {
+            dot.addEventListener('click', () => {
+                if (!quizFinished) {
+                    currentQuestion = idx;
+                    renderQuestion();
+                }
+            });
+        });
+
+        // ============================================================
+        // التهيئة
+        // ============================================================
+        renderQuestion();
+    </script>
+
+</body>
+</html>
